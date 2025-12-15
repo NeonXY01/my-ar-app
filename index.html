@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My AR App</title>
+    <script src="https://cdn.jsdelivr.net/npm/deepar/js/deepar.js"></script>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #1a1a2e;
+        }
+        
+        #deepar-div {
+            width: 640px;
+            height: 480px;
+        }
+        
+        h1 {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🎭 My AR App</h1>
+    <div id="deepar-div"></div>
+
+    <script>
+        (async function() {
+            const deepAR = await deepar.initialize({
+                licenseKey: 'YOUR_LICENSE_KEY_HERE',
+                previewElement: document.querySelector('#deepar-div'),
+                effect: 'https://cdn.jsdelivr.net/npm/deepar/effects/aviators'
+            });
+        })();
+    </script>
+</body>
+
+</html>
